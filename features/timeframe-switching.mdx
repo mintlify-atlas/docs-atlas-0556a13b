@@ -1,0 +1,193 @@
+---
+title: Timeframe Switching
+description: Learn how the daily, weekly, and monthly toggle system works in the Time Tracking Dashboard
+---
+
+## Overview
+
+The Time Tracking Dashboard allows users to switch between three different time views: Daily, Weekly, and Monthly. This feature dynamically updates all activity cards to show the corresponding time data without page reload.
+
+## Button Implementation
+
+The timeframe buttons are implemented as three button elements within the profile card (index.html:38-42):
+
+```html
+<div class="profile-card__options">
+  <button class="profile-card__option text--p5-regular" id="daily">Daily</button>
+
+  <button class="profile-card__option profile-card__option--active text--p5-regular" id="weekly">Weekly</button>
+
+  <button class="profile-card__option text--p5-regular" id="monthly">Monthly</button>
+</div>
+```
+
+<Note>
+The Weekly button is set as active by default using the `profile-card__option--active` class.
+</Note>
+
+## Event Listeners
+
+Each button is connected to its corresponding function through event listeners (app.js:109-113):
+
+```javascript
+daily.addEventListener("click", dailyActivity);
+
+weekly.addEventListener("click", weeklyActivity);
+
+monthly.addEventListener("click", monthlyActivity);
+```
+
+The button elements are selected at the top of app.js (lines 13-15):
+
+```javascript
+const daily = document.querySelector('#daily');
+const weekly = document.querySelector('#weekly');
+const monthly = document.querySelector('#monthly');
+```
+
+## Timeframe Functions
+
+Each timeframe has a dedicated function that updates all activity cards with the corresponding data.
+
+### Daily Activity Function
+
+The `dailyActivity()` function (app.js:38-60) updates all cards with daily statistics:
+
+```javascript
+function dailyActivity() {
+    removeActiveClasses();
+    daily.classList.add("profile-card__option--active");
+
+    workCurrent.innerText = dashboardData[0].timeframes.daily.current;
+    workPrevious.innerText = dashboardData[0].timeframes.daily.previous;
+
+    playCurrent.innerText = dashboardData[1].timeframes.daily.current;
+    playPrevious.innerText = dashboardData[1].timeframes.daily.previous;
+
+    studyCurrent.innerText = dashboardData[2].timeframes.daily.current;
+    studyPrevious.innerText = dashboardData[2].timeframes.daily.previous;
+
+    exerciseCurrent.innerText = dashboardData[3].timeframes.daily.current;
+    exercisePrevious.innerText = dashboardData[3].timeframes.daily.previous;
+
+    socialCurrent.innerText = dashboardData[4].timeframes.daily.current;
+    socialPrevious.innerText = dashboardData[4].timeframes.daily.previous;
+
+    selfCareCurrent.innerText = dashboardData[5].timeframes.daily.current;
+    selfCarePrevious.innerText = dashboardData[5].timeframes.daily.previous;
+}
+```
+
+### Weekly Activity Function
+
+The `weeklyActivity()` function (app.js:62-83) follows the same pattern for weekly data:
+
+```javascript
+function weeklyActivity() {
+    removeActiveClasses();
+    weekly.classList.add("profile-card__option--active");
+
+    workCurrent.innerText = dashboardData[0].timeframes.weekly.current;
+    workPrevious.innerText = dashboardData[0].timeframes.weekly.previous;
+
+    playCurrent.innerText = dashboardData[1].timeframes.weekly.current;
+    playPrevious.innerText = dashboardData[1].timeframes.weekly.previous;
+
+    studyCurrent.innerText = dashboardData[2].timeframes.weekly.current;
+    studyPrevious.innerText = dashboardData[2].timeframes.weekly.previous;
+
+    exerciseCurrent.innerText = dashboardData[3].timeframes.weekly.current;
+    exercisePrevious.innerText = dashboardData[3].timeframes.weekly.previous;
+
+    socialCurrent.innerText = dashboardData[4].timeframes.weekly.current;
+    socialPrevious.innerText = dashboardData[4].timeframes.weekly.previous;
+
+    selfCareCurrent.innerText = dashboardData[5].timeframes.weekly.current;
+    selfCarePrevious.innerText = dashboardData[5].timeframes.weekly.previous;
+}
+```
+
+<Tip>
+The `weeklyActivity()` function is called on initial load (app.js:10) to set the default view.
+</Tip>
+
+### Monthly Activity Function
+
+The `monthlyActivity()` function (app.js:85-106) handles monthly statistics:
+
+```javascript
+function monthlyActivity() {
+    removeActiveClasses();
+    monthly.classList.add("profile-card__option--active");
+
+    workCurrent.innerText = dashboardData[0].timeframes.monthly.current;
+    workPrevious.innerText = dashboardData[0].timeframes.monthly.previous;
+
+    playCurrent.innerText = dashboardData[1].timeframes.monthly.current;
+    playPrevious.innerText = dashboardData[1].timeframes.monthly.previous;
+
+    studyCurrent.innerText = dashboardData[2].timeframes.monthly.current;
+    studyPrevious.innerText = dashboardData[2].timeframes.monthly.previous;
+
+    exerciseCurrent.innerText = dashboardData[3].timeframes.monthly.current;
+    exercisePrevious.innerText = dashboardData[3].timeframes.monthly.previous;
+
+    socialCurrent.innerText = dashboardData[4].timeframes.monthly.current;
+    socialPrevious.innerText = dashboardData[4].timeframes.monthly.previous;
+
+    selfCareCurrent.innerText = dashboardData[5].timeframes.monthly.current;
+    selfCarePrevious.innerText = dashboardData[5].timeframes.monthly.previous;
+}
+```
+
+## Active State Management
+
+The `removeActiveClasses()` function (app.js:32-36) ensures only one button is active at a time:
+
+```javascript
+const buttons = [daily, weekly, monthly];
+
+function removeActiveClasses() {
+    buttons.forEach(button => {
+        button.classList.remove("profile-card__option--active");
+    });
+}
+```
+
+This function:
+1. Iterates through all three buttons
+2. Removes the `profile-card__option--active` class from each
+3. Is called at the start of each timeframe function before adding the active class to the selected button
+
+## CSS Styling
+
+The active button receives visual feedback through CSS (styles.css:254-257):
+
+```css
+.profile-card__option--active,
+.profile-card__option:hover {
+  color: var(--white);
+}
+```
+
+Inactive buttons have a muted purple color (styles.css:248):
+
+```css
+.profile-card__option {
+  border: none;
+  padding: 0;
+  color: var(--purple-500);
+  background-color: transparent;
+  cursor: pointer;
+  transition: color 0.2s ease-in-out;
+}
+```
+
+## Data Flow
+
+1. User clicks a timeframe button
+2. Event listener triggers the corresponding function
+3. `removeActiveClasses()` clears all active states
+4. New button receives the active class
+5. All activity card values are updated from `dashboardData` array
+6. UI updates instantly without page reload

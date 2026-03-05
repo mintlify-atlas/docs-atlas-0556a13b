@@ -1,97 +1,132 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+title: "Time Tracking Dashboard"
 ---
 
-## Setting up
+<div className="relative w-full overflow-hidden bg-gradient-to-br from-[#5847eb] via-[#4c3fc7] to-[#3d31a0] dark:from-[#5847eb] dark:via-[#4c3fc7] dark:to-[#3d31a0] py-16 md:py-20">
+  <div className="max-w-6xl mx-auto px-6 md:px-8">
+    <div className="text-center">
+      <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-6">
+        Time Tracking Dashboard
+      </h1>
+      <p className="text-lg md:text-xl text-white/90 max-w-2xl mx-auto mb-8">
+        A fully responsive dashboard featuring interactive timeframe toggles, dynamic data fetching, and seamless CSS Grid layouts built with vanilla JavaScript.
+      </p>
+      <div className="flex flex-col sm:flex-row gap-4 justify-center items-center flex-wrap">
+        <a 
+          href="/quickstart" 
+          className="inline-block bg-white text-[#5847eb] font-semibold px-6 py-3 rounded-lg hover:bg-gray-100 transition-colors no-underline"
+        >
+          Get Started
+        </a>
+        <a 
+          href="/features/timeframe-switching" 
+          className="inline-block border-2 border-white/30 bg-white/10 text-white font-semibold px-6 py-3 rounded-lg hover:bg-white/20 transition-colors no-underline"
+        >
+          Explore Features
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
 
-Get your documentation site up and running in minutes.
+<div className="mt-16 mb-16 max-w-5xl mx-auto px-6">
+  <h2 className="text-2xl md:text-3xl font-semibold text-gray-900 dark:text-white mb-3">
+    Quick Start
+  </h2>
+  <p className="text-base text-gray-600 dark:text-gray-400 mb-8">
+    Get up and running with the Time Tracking Dashboard in just a few steps.
+  </p>
 
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
+  <Steps>
+    <Step title="Clone the repository">
+      Download the project files to your local machine.
 
-## Make it yours
+      ```bash
+      git clone https://github.com/chrisdzasc/Time-Tracking-Dashboard.git
+      cd Time-Tracking-Dashboard
+      ```
+    </Step>
 
-Design a docs site that looks great and empowers your users.
+    <Step title="Open in your browser">
+      Open `index.html` in your preferred web browser. No build process required.
 
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
-  </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
-  </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
-  </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
-  </Card>
-</Columns>
+      ```bash
+      # Using Python's built-in server
+      python -m http.server 8000
 
-## Create beautiful pages
+      # Or using Node.js http-server
+      npx http-server
+      ```
 
-Everything you need to create world-class documentation.
+      <Note>The dashboard uses vanilla JavaScript with no dependencies, so you can simply open the HTML file directly.</Note>
+    </Step>
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
-  </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
-  </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
-  </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
+    <Step title="Interact with the dashboard">
+      Click the **Daily**, **Weekly**, or **Monthly** buttons to see the activity data update dynamically.
 
-## Need inspiration?
+      The dashboard fetches data from `js/data.json` and updates the UI in real-time with smooth transitions.
+    </Step>
+  </Steps>
+</div>
 
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+<div className="mt-16 mb-16 max-w-5xl mx-auto px-6">
+  <h2 className="text-2xl md:text-3xl font-semibold text-gray-900 dark:text-white mb-3">
+    Core Features
+  </h2>
+  <p className="text-base text-gray-600 dark:text-gray-400 mb-8">
+    Explore the key capabilities of this time tracking dashboard.
+  </p>
+
+  <CardGroup cols={2}>
+    <Card title="Timeframe Switching" icon="clock" href="/features/timeframe-switching">
+      Toggle between daily, weekly, and monthly views with instant data updates
+    </Card>
+    <Card title="Responsive Design" icon="mobile" href="/features/responsive-design">
+      CSS Grid layouts that adapt seamlessly to mobile, tablet, and desktop screens
+    </Card>
+    <Card title="Dynamic Data Fetching" icon="database" href="/features/data-fetching">
+      Fetch API integration that loads activity statistics from local JSON
+    </Card>
+    <Card title="Smooth Transitions" icon="wand-magic-sparkles" href="/customization/styling">
+      CSS transitions and hover states for a polished user experience
+    </Card>
+  </CardGroup>
+</div>
+
+<div className="mt-16 mb-16 max-w-5xl mx-auto px-6">
+  <h2 className="text-2xl md:text-3xl font-semibold text-gray-900 dark:text-white mb-3">
+    Implementation Guide
+  </h2>
+  <p className="text-base text-gray-600 dark:text-gray-400 mb-8">
+    Deep dive into the technical implementation of each component.
+  </p>
+
+  <CardGroup cols={3}>
+    <Card title="HTML Structure" icon="code" href="/implementation/html-structure">
+      Semantic markup and component organization
+    </Card>
+    <Card title="CSS Styling" icon="paintbrush" href="/implementation/css-styling">
+      Grid layouts, custom properties, and responsive breakpoints
+    </Card>
+    <Card title="JavaScript Logic" icon="js" href="/implementation/javascript-logic">
+      Event handlers, DOM manipulation, and data fetching
+    </Card>
+  </CardGroup>
+</div>
+
+<div className="mt-16 mb-16 max-w-5xl mx-auto px-6">
+  <div className="bg-gray-50 dark:bg-[#1a1d27] border border-gray-200 dark:border-[#27272a] rounded-2xl p-8 text-center">
+    <h2 className="text-2xl md:text-3xl font-semibold text-gray-900 dark:text-white mb-3">
+      Ready to customize?
+    </h2>
+    <p className="text-base text-gray-600 dark:text-gray-400 mb-6 max-w-2xl mx-auto">
+      Learn how to modify the dashboard's styling, data format, and activity categories to fit your needs.
+    </p>
+    <a 
+      href="/customization/styling" 
+      className="inline-block bg-[#5847eb] text-white font-semibold px-6 py-3 rounded-lg hover:bg-[#4c3fc7] transition-colors no-underline"
+    >
+      Explore Customization
+    </a>
+  </div>
+</div>
