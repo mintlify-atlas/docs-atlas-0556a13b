@@ -1,0 +1,59 @@
+{
+  "projectType": "frontend",
+  "projectName": "Time Tracking Dashboard",
+  "projectDescription": "A fully responsive time tracking dashboard featuring interactive timeframe toggles and dynamic JSON data fetching.",
+  "theme": "willow",
+  "primaryColor": "#5847eb",
+  "lightColor": "#c0b7ff",
+  "darkColor": "#4c3fc7",
+  "navigation": {
+    "groups": [
+      {
+        "group": "Get Started",
+        "pages": [
+          "introduction",
+          "quickstart"
+        ]
+      },
+      {
+        "group": "Features",
+        "pages": [
+          "features/timeframe-switching",
+          "features/responsive-design",
+          "features/data-fetching"
+        ]
+      },
+      {
+        "group": "Implementation",
+        "pages": [
+          "implementation/html-structure",
+          "implementation/css-styling",
+          "implementation/javascript-logic"
+        ]
+      },
+      {
+        "group": "Customization",
+        "pages": [
+          "customization/styling",
+          "customization/data-format",
+          "customization/activities"
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Interactive timeframe switching (Daily, Weekly, Monthly)",
+    "Responsive CSS Grid layout for mobile, tablet, and desktop",
+    "Dynamic data fetching using Fetch API",
+    "Smooth CSS transitions and hover states",
+    "Six activity categories with color-coded cards",
+    "Mobile-first responsive design approach"
+  ],
+  "publicApiSurface": [
+    "dailyActivity() - Updates dashboard to display daily statistics",
+    "weeklyActivity() - Updates dashboard to display weekly statistics",
+    "monthlyActivity() - Updates dashboard to display monthly statistics",
+    "removeActiveClasses() - Removes active state from all timeframe buttons",
+    "data.json - JSON data structure with timeframes (daily, weekly, monthly) for six activities"
+  ]
+}
